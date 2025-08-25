@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvertPro Elite - Plataforma Profesional de Conversión de Unidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Elegant White Professional Theme */
+            --primary: #ffffff;
+            --secondary: #f8f9fa;
+            --tertiary: #e9ecef;
+            --accent: #007bff;
+            --accent-2: #6c757d;
+            --accent-3: #17a2b8;
+            --accent-4: #28a745;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --error: #dc3545;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-white: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
+            --border: 1px solid #dee2e6;
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --tertiary: #2a2a2a;
+            --accent: #00d4ff;
+            --accent-2: #ff6b6b;
+            --accent-3: #4ecdc4;
+            --accent-4: #45b7d1;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #707070;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --error: #ff4757;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-white: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Light Theme specific background */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+        }
+
+        /* Dark Theme specific background */
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        }
+
+        /* Animated Background for Light Theme */
+        .background-animation {
+            background: linear-gradient(45deg, #ffffff, #f8f9fa, #ffffff);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 123, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(40, 167, 69, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(23, 162, 184, 0.05) 0%, transparent 50%);
+        }
+
+        /* Animated Background for Dark Theme */
+        [data-theme="dark"] .background-animation {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a, #0a0a0a);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+        }
+
+        /* Navigation adjustments for dark theme */
+        [data-theme="dark"] .nav-container {
+            background: rgba(10, 10, 10, 0.95);
+        }
+
+        /* Card backgrounds for dark theme */
+        [data-theme="dark"] .stat-item,
+        [data-theme="dark"] .chat-container,
+        [data-theme="dark"] .converter-section,
+        [data-theme="dark"] .action-card,
+        [data-theme="dark"] .dashboard-card {
+            background: var(--secondary);
+        }
+
+        /* Theme toggle icon animation */
+        .theme-toggle i {
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover i {
+            transform: rotate(180deg);
+        }
+
+        /* Dark theme specific message styling */
+        [data-theme="dark"] .message.assistant {
+            background: var(--tertiary);
+        }
+
+        [data-theme="dark"] .chat-input,
+        [data-theme="dark"] .form-input,
+        [data-theme="dark"] .form-select {
+            background: var(--tertiary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-attachment: fixed;
+            transition: var(--transition);
+        }
+
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: 400% 400%;
+            animation: gradientFlowWhite 15s ease infinite;
+            transition: var(--transition);
+        }
+
+        .background-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: floatingCirclesWhite 20s ease-in-out infinite;
+            transition: var(--transition);
+        }
+
+        @keyframes gradientFlowWhite {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes floatingCirclesWhite {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(20px, -20px) rotate(120deg); }
+            66% { transform: translate(-15px, 15px) rotate(240deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle, .settings-btn {
+            padding: 0.5rem;
+            background: var(--tertiary);
+            border: var(--border);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover, .settings-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: var(--border);
+            transition: var(--transition);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Chat Section */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: var(--border);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: var(--border);
+        }
+
+        .chat-header i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            max-width: 80%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.user {
+            background: var(--gradient-1);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .message.assistant {
+            background: var(--secondary);
+            color: var(--text-primary);
+            align-self: flex-start;
+            border: var(--border);
+            transition: var(--transition);
+        }
+
+        .message.system {
+            background: var(--gradient-4);
+            color: white;
+            align-self: center;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: var(--border);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: var(--border);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .send-btn {
+            padding: 1rem 1.5rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Quick Converter */
+        .converter-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: var(--border);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .converter-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .converter-title i {
+            color: var(--accent);
+        }
+
+        .converter-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input, .form-select {
+            padding: 1rem;
+            border: var(--border);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .convert-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient-3);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .convert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Action Cards */
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: var(--border);
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .action-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .action-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Dashboard */
+        .dashboard-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: var(--border);
+            transition: var(--transition);
+        }
+
+        .dashboard-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dashboard-card i {
+            color: var(--accent);
+        }
+
+        /* Forzar texto negro en favoritos */
+        #favoritesContent,
+        #favoritesContent p,
+        #favoritesContent div {
+            color: #000000 !important;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .converter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            animation: slideInRight 0.3s ease-out;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--error);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(100px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <nav class="nav-container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-atom"></i>
+                <span>ConvertPro Elite</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="home">Inicio</li>
+                <li class="nav-item" data-section="chat">IA Chat</li>
+                <li class="nav-item" data-section="converter">Conversor</li>
+                <li class="nav-item" data-section="dashboard">Panel</li>
+                <li class="nav-item" data-section="history">Historial</li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Cambiar a tema oscuro">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section section active" id="home">
+            <h1 class="hero-title">ConvertPro Elite</h1>
+            <p class="hero-subtitle">Plataforma profesional de conversión de unidades con inteligencia artificial</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalConversions">0</span>
+                    <span class="stat-label">Conversiones Totales</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="currentTime">--:--</span>
+                    <span class="stat-label">Hora Actual</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="categories">6</span>
+                    <span class="stat-label">Categorías</span>
+                </div>
+            </div>
+
+            <div class="action-cards">
+                <div class="action-card" data-example="Convierte 100 metros a pies">
+                    <i class="fas fa-ruler"></i>
+                    <h3>Longitud</h3>
+                    <p>Metros, kilómetros, pies, pulgadas y más</p>
+                </div>
+                <div class="action-card" data-example="Convierte 75 kilogramos a libras">
+                    <i class="fas fa-weight-hanging"></i>
+                    <h3>Peso</h3>
+                    <p>Kilogramos, libras, gramos, toneladas</p>
+                </div>
+                <div class="action-card" data-example="Convierte 5 litros a galones">
+                    <i class="fas fa-flask"></i>
+                    <h3>Volumen</h3>
+                    <p>Litros, galones, mililitros, pintas</p>
+                </div>
+                <div class="action-card" data-example="Convierte 25°C a Fahrenheit">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>Temperatura</h3>
+                    <p>Celsius, Fahrenheit, Kelvin</p>
+                </div>
+                <div class="action-card" data-example="Convierte 1 hectárea a metros cuadrados">
+                    <i class="fas fa-vector-square"></i>
+                    <h3>Área</h3>
+                    <p>Metros cuadrados, hectáreas, acres</p>
+                </div>
+                <div class="action-card" data-example="Convierte 100 km/h a mph">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Velocidad</h3>
+                    <p>km/h, mph, m/s, nudos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="section" id="chat">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-robot"></i>
+                    <div class="chat-title">Asistente IA de Conversiones</div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ej: Convierte 50 metros a pies...">
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Converter Section -->
+        <section class="section" id="converter">
+            <div class="converter-section">
+                <div class="converter-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    Conversor Rápido
+                </div>
+                <div class="converter-form">
+                    <div class="form-group">
+                        <label class="form-label">Categoría</label>
+                        <select class="form-select" id="categorySelect">
+                            <option value="length">Longitud</option>
+                            <option value="weight">Peso</option>
+                            <option value="volume">Volumen</option>
+                            <option value="temperature">Temperatura</option>
+                            <option value="area">Área</option>
+                            <option value="speed">Velocidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Valor</label>
+                        <input type="number" class="form-input" id="valueInput" placeholder="Ingresa el valor">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">De</label>
+                        <select class="form-select" id="fromUnit">
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">A</label>
+                        <select class="form-select" id="toUnit">
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+                <button class="convert-btn" id="convertBtn">Convertir</button>
+                <div id="quickResult" style="margin-top: 1rem; font-size: 1.2rem; font-weight: 600; text-align: center;"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="section" id="dashboard">
+            <div class="dashboard-section">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Estadísticas</h3>
+                    <div id="statsContent">
+                        <p>Conversiones realizadas: <strong id="dashTotalConversions">0</strong></p>
+                        <p>Categoría más usada: <strong id="topCategory">-</strong></p>
+                        <p>Tiempo total activo: <strong id="activeTime">0 min</strong></p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3><i class="fas fa-heart"></i> Favoritos</h3>
+                        <button onclick="convertProApp.clearFavorites()" 
+                                style="background: #dc3545; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+                    <div id="favoritesContent">
+                        <p>No hay favoritos guardados aún</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-clock"></i> Actividad Reciente</h3>
+                    <div id="recentActivity">
+                        <p>No hay actividad reciente</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="section" id="history">
+            <div class="dashboard-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3><i class="fas fa-history"></i> Historial de Conversiones</h3>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button onclick="convertProApp.exportData()" 
+                                style="background: var(--accent-3); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+                            📁 Exportar
+                        </button>
+                        <button onclick="convertProApp.clearHistory()" 
+                                style="background: #dc3545; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+                </div>
+                <div id="historyContent">
+                    <p>No hay conversiones en el historial</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
